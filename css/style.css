@@ -1,0 +1,1068 @@
+
+/* =========================================================
+   DESCANSO NA PRESENÇA DE DEUS
+   MINISTÉRIO ATALAIA
+   DIREÇÃO VISUAL: PRETO ABSOLUTO | DESCANSO | ELEGÂNCIA
+   Arquivo: css/estilo.css
+   ========================================================= */
+
+/* 1. FONTES */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* 2. PALETA E CONFIGURAÇÕES GERAIS */
+
+:root {
+    --fundo: #000000;
+    --fundo-secundario: #030303;
+
+    --painel: #070707;
+    --painel-claro: #0B0B0B;
+    --azul-suave: #151515;
+
+    --dourado: #A69B7D;
+    --dourado-claro: #C2B79A;
+
+    --branco: #D2D0C8;
+    --texto-secundario: #858585;
+
+    --borda: rgba(255, 255, 255, 0.075);
+
+    --sombra:
+        0 18px 50px rgba(0, 0, 0, 0.65);
+
+    --raio: 16px;
+    --transicao: 0.35s ease;
+}
+
+
+/* 3. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #000000;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #000000;
+    color: var(--branco);
+    line-height: 1.8;
+    min-height: 100vh;
+    font-weight: 400;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+    outline: 1px solid var(--dourado);
+    outline-offset: 4px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: #A69B7D;
+    color: #000000;
+}
+
+
+/* 4. BARRA DE ROLAGEM */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #252525;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #454545;
+}
+
+
+/* 5. CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    padding: 75px 20px 45px;
+    text-align: center;
+    background: #000000;
+}
+
+.identidade {
+    max-width: 850px;
+    margin: auto;
+}
+
+.ministerio {
+    display: inline-block;
+    color: var(--dourado);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    font-weight: 500;
+}
+
+.cabecalho h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.3rem, 6vw, 4.3rem);
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.12;
+    color: #E0DED6;
+    text-transform: uppercase;
+}
+
+.frase-apresentacao {
+    max-width: 620px;
+    margin: 22px auto 38px;
+    color: #888888;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+
+/* 6. VERSÍCULO-CHAVE */
+
+.versiculo-chave {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 38px 35px;
+    background: #050505;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--raio);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+.etiqueta {
+    display: block;
+    color: var(--dourado);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.versiculo-chave p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.65;
+    font-style: italic;
+    font-weight: 400;
+    color: #D5D2C9;
+}
+
+.referencia-chave {
+    display: block;
+    margin-top: 22px;
+    color: var(--dourado);
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 2px;
+}
+
+
+/* 7. CARROSSEL DE IMAGENS */
+
+.secao-carrossel {
+    max-width: 1100px;
+    margin: 45px auto 65px;
+    padding: 0 20px;
+}
+
+.carrossel {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #050505;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
+
+.slide.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65) saturate(0.65);
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.05) 75%
+        );
+}
+
+.legenda-slide {
+    position: absolute;
+    z-index: 2;
+    bottom: 35px;
+    left: 40px;
+    right: 40px;
+    color: #E2DED3;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.indicadores-carrossel {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.indicadores-carrossel button {
+    width: 6px;
+    height: 6px;
+    border: none;
+    border-radius: 50%;
+    background: #333333;
+    transition: var(--transicao);
+}
+
+.indicadores-carrossel button.ativo {
+    width: 24px;
+    border-radius: 10px;
+    background: var(--dourado);
+}
+
+
+/* 8. TÍTULOS DAS SEÇÕES */
+
+.titulo-secao {
+    color: #D6D3CB;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+}
+
+.titulo-secao::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 1px;
+    margin-top: 13px;
+    background: var(--dourado);
+}
+
+
+/* 9. PLAYER DE SOM AMBIENTE */
+
+.player-ambiente {
+    max-width: 850px;
+    margin: 0 auto 55px;
+    padding: 32px;
+    background: #050505;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.controle-ambiente {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.icone-ambiente {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #111111;
+    border: 1px solid #242424;
+    color: var(--dourado);
+    font-size: 1.5rem;
+}
+
+.ambiente-atual h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #D9D5CB;
+}
+
+.ambiente-atual p {
+    color: var(--texto-secundario);
+    font-size: 0.82rem;
+}
+
+.controles-ambiente {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.controles-ambiente button,
+.botoes-sequencia button {
+    border: 1px solid #252525;
+    background: #0C0C0C;
+    color: #BDBBB3;
+    border-radius: 9px;
+    padding: 11px 17px;
+    transition: var(--transicao);
+}
+
+.controles-ambiente button:hover,
+.botoes-sequencia button:hover {
+    background: #181818;
+    border-color: #6F6755;
+    color: var(--dourado-claro);
+}
+
+.volume-ambiente,
+.volume-palavra {
+    width: 100%;
+    accent-color: var(--dourado);
+    cursor: pointer;
+}
+
+.lista-ambientes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.opcao-ambiente {
+    padding: 14px 8px;
+    border: 1px solid #202020;
+    border-radius: 9px;
+    background: #080808;
+    color: #858585;
+    font-size: 0.78rem;
+    transition: var(--transicao);
+}
+
+.opcao-ambiente:hover,
+.opcao-ambiente.selecionado {
+    background: #111111;
+    color: var(--dourado-claro);
+    border-color: #625B4D;
+}
+
+
+/* 10. CONTEÚDO PRINCIPAL */
+
+.conteudo-principal {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 20px 85px;
+}
+
+.introducao-mensagens {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.introducao-mensagens h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+    color: #DAD7CE;
+    letter-spacing: 0.5px;
+}
+
+.introducao-mensagens p {
+    margin-top: 12px;
+    color: #858585;
+    font-size: 0.9rem;
+}
+
+.estatisticas {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 22px;
+    color: var(--dourado);
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+
+/* 11. CONTROLES DA SEQUÊNCIA */
+
+.controle-sequencia {
+    padding: 28px;
+    margin-bottom: 35px;
+    border-radius: var(--raio);
+    background: #050505;
+    border: 1px solid var(--borda);
+}
+
+.botoes-sequencia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.botoes-sequencia button {
+    min-width: 105px;
+    font-size: 0.82rem;
+}
+
+#iniciar-todas {
+    background: #A69B7D;
+    color: #080808;
+    border-color: #A69B7D;
+    font-weight: 600;
+}
+
+#iniciar-todas:hover {
+    background: #C2B79A;
+    color: #000000;
+}
+
+#status-sequencia {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #858585;
+    font-size: 0.8rem;
+}
+
+
+/* 12. PLAYER DA NARRAÇÃO */
+
+.player-palavra {
+    padding: 30px;
+    margin-bottom: 40px;
+    background: #050505;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.informacao-palavra {
+    margin-bottom: 22px;
+}
+
+.informacao-palavra h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: #D9D5CC;
+}
+
+.informacao-palavra p {
+    color: var(--dourado);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+}
+
+.player-palavra audio,
+.player-ambiente audio {
+    width: 100%;
+    filter: grayscale(1);
+}
+
+.volume-palavra {
+    margin-top: 20px;
+}
+
+
+/* 13. TEMPORIZADOR */
+
+.temporizador {
+    margin-bottom: 40px;
+    padding: 27px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: #040404;
+    text-align: center;
+}
+
+.temporizador h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #D6D2C9;
+    margin-bottom: 18px;
+}
+
+.opcoes-temporizador {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.opcoes-temporizador button {
+    padding: 9px 17px;
+    background: #090909;
+    color: #929292;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    transition: var(--transicao);
+}
+
+.opcoes-temporizador button:hover,
+.opcoes-temporizador button.selecionado {
+    color: var(--dourado-claro);
+    border-color: #716853;
+    background: #111111;
+}
+
+#tempo-restante {
+    display: block;
+    color: var(--dourado);
+    margin-top: 18px;
+    font-size: 0.82rem;
+}
+
+
+/* 14. CATEGORIAS E ACCORDIONS */
+
+.categoria {
+    margin-bottom: 13px;
+    border: 1px solid #1B1B1B;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #050505;
+    transition: var(--transicao);
+}
+
+.categoria[open] {
+    border-color: #383329;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.accordion {
+    width: 100%;
+}
+
+.accordion summary {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    list-style: none;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.accordion summary::after {
+    content: "+";
+    margin-left: auto;
+    color: #8E846C;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    transition: var(--transicao);
+}
+
+.accordion[open] summary::after {
+    content: "−";
+    color: var(--dourado-claro);
+}
+
+.accordion summary:hover {
+    background: #0B0B0B;
+}
+
+.numero-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #111111;
+    border: 1px solid #292929;
+    color: var(--dourado);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.1rem;
+}
+
+.titulo-categoria {
+    flex: 1;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #D2CFC6;
+}
+
+.quantidade {
+    color: #777777;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+
+/* 15. LISTA DE MENSAGENS */
+
+.lista-mensagens {
+    padding: 0 22px 20px;
+    animation: aparecer 0.4s ease;
+}
+
+.mensagem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.055);
+    transition: var(--transicao);
+}
+
+.mensagem:hover {
+    background: #090909;
+}
+
+.informacao-mensagem {
+    flex: 1;
+}
+
+.informacao-mensagem h4 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #D1CEC5;
+    line-height: 1.4;
+}
+
+.informacao-mensagem p {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #9A9079;
+    letter-spacing: 0.4px;
+}
+
+.reproduzir-mensagem {
+    min-width: 105px;
+    padding: 10px 14px;
+    border: 1px solid #33302A;
+    border-radius: 8px;
+    background: #0B0B0B;
+    color: #B8AD91;
+    font-size: 0.78rem;
+    transition: var(--transicao);
+}
+
+.reproduzir-mensagem:hover {
+    background: #A69B7D;
+    color: #000000;
+    border-color: #A69B7D;
+}
+
+.mensagem.tocando {
+    background: #10100E;
+    border-radius: 8px;
+}
+
+.mensagem.tocando .informacao-mensagem h4 {
+    color: var(--dourado-claro);
+}
+
+
+/* 16. MENSAGEM FINAL */
+
+.mensagem-final {
+    max-width: 750px;
+    margin: 55px auto 0;
+    padding: 42px 30px;
+    text-align: center;
+    background: #050505;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.mensagem-final p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #D2CFC6;
+}
+
+.referencia-final {
+    display: block;
+    color: var(--dourado);
+    margin-top: 18px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+
+/* 17. RODAPÉ */
+
+.rodape {
+    padding: 45px 20px;
+    text-align: center;
+    background: #020202;
+    border-top: 1px solid #171717;
+    color: #777777;
+    font-size: 0.78rem;
+}
+
+.rodape strong {
+    display: block;
+    color: var(--dourado);
+    font-family: "DM Sans", sans-serif;
+    letter-spacing: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+
+/* 18. ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 19. EFEITOS DE INTERAÇÃO */
+
+.opcao-ambiente,
+.reproduzir-mensagem,
+.controles-ambiente button,
+.botoes-sequencia button,
+.opcoes-temporizador button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.opcao-ambiente:active,
+.reproduzir-mensagem:active,
+.controles-ambiente button:active,
+.botoes-sequencia button:active,
+.opcoes-temporizador button:active {
+    transform: scale(0.98);
+}
+
+
+/* 20. RESPONSIVIDADE — TABLETS */
+
+@media (max-width: 768px) {
+
+    .cabecalho {
+        padding-top: 55px;
+    }
+
+    .cabecalho h1 {
+        letter-spacing: 2px;
+    }
+
+    .carrossel {
+        height: 320px;
+    }
+
+    .lista-ambientes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .player-ambiente,
+    .player-palavra {
+        padding: 25px;
+    }
+
+    .estatisticas {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .conteudo-principal {
+        padding-bottom: 60px;
+    }
+}
+
+
+/* 21. RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 0.92rem;
+    }
+
+    .cabecalho {
+        padding: 42px 15px 28px;
+    }
+
+    .cabecalho h1 {
+        font-size: 2.15rem;
+        letter-spacing: 1px;
+    }
+
+    .ministerio {
+        font-size: 0.62rem;
+        letter-spacing: 3px;
+    }
+
+    .frase-apresentacao {
+        font-size: 1.1rem;
+        margin: 18px auto 28px;
+    }
+
+    .versiculo-chave {
+        padding: 27px 20px;
+    }
+
+    .versiculo-chave p {
+        font-size: 1.35rem;
+    }
+
+    .secao-carrossel {
+        padding: 0 12px;
+        margin-top: 28px;
+        margin-bottom: 45px;
+    }
+
+    .carrossel {
+        height: 250px;
+        border-radius: 10px;
+    }
+
+    .legenda-slide {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        font-size: 1.45rem;
+    }
+
+    .conteudo-principal {
+        padding: 0 12px 45px;
+    }
+
+    .introducao-mensagens {
+        margin-bottom: 30px;
+    }
+
+    .introducao-mensagens h2 {
+        font-size: 2rem;
+    }
+
+    .player-ambiente,
+    .player-palavra {
+        padding: 20px;
+    }
+
+    .controle-ambiente {
+        gap: 13px;
+    }
+
+    .icone-ambiente {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lista-ambientes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .controles-ambiente {
+        flex-wrap: wrap;
+    }
+
+    .controles-ambiente button {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .controle-sequencia {
+        padding: 20px 14px;
+    }
+
+    .botoes-sequencia {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .botoes-sequencia button {
+        min-width: 0;
+        padding: 11px 8px;
+        font-size: 0.76rem;
+    }
+
+    .accordion summary {
+        padding: 17px 12px;
+        gap: 10px;
+    }
+
+    .numero-categoria {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .titulo-categoria {
+        font-size: 1.12rem;
+    }
+
+    .quantidade {
+        font-size: 0.65rem;
+    }
+
+    .lista-mensagens {
+        padding: 0 10px 12px;
+    }
+
+    .mensagem {
+        align-items: center;
+        gap: 8px;
+        padding: 16px 5px;
+    }
+
+    .informacao-mensagem h4 {
+        font-size: 1.08rem;
+    }
+
+    .informacao-mensagem p {
+        font-size: 0.7rem;
+    }
+
+    .reproduzir-mensagem {
+        min-width: 78px;
+        padding: 9px 7px;
+        font-size: 0.72rem;
+    }
+
+    .temporizador {
+        padding: 20px 12px;
+    }
+
+    .opcoes-temporizador {
+        gap: 7px;
+    }
+
+    .opcoes-temporizador button {
+        padding: 8px 11px;
+        font-size: 0.75rem;
+    }
+
+    .mensagem-final {
+        padding: 30px 20px;
+    }
+
+    .rodape {
+        padding: 35px 15px;
+    }
+}
+
+
+/* 22. TELAS MUITO PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .cabecalho h1 {
+        font-size: 1.85rem;
+    }
+
+    .titulo-categoria {
+        font-size: 1rem;
+    }
+
+    .quantidade {
+        display: none;
+    }
+
+    .reproduzir-mensagem {
+        min-width: 70px;
+        font-size: 0.68rem;
+    }
+
+    .lista-ambientes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* 23. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

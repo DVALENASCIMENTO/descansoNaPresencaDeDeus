@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101c2b">
+    <meta name="description" content="Descanso na Presença de Deus — mensagens bíblicas, orações e sons tranquilos para momentos de descanso.">
+
+    <title>Descanso na Presença de Deus | Ministério Atalaia</title>
+
+    <!-- CSS será criado posteriormente -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         CABEÇALHO E APRESENTAÇÃO
+    ========================================== -->
+
+    <header class="cabecalho" id="inicio">
+
+        <div class="identidade">
+            <span class="ministerio">MINISTÉRIO ATALAIA</span>
+
+            <h1>Descanso na Presença de Deus</h1>
+
+            <p class="frase-apresentacao">
+                Aquieta o coração. Descansa na Palavra. Confia no Senhor.
+            </p>
+        </div>
+
+        <!-- VERSÍCULO-CHAVE -->
+
+        <section class="versiculo-chave">
+
+            <span class="etiqueta">VERSÍCULO-CHAVE</span>
+
+            <blockquote>
+                “Em paz também me deitarei e dormirei, porque só tu,
+                Senhor, me fazes habitar em segurança.”
+            </blockquote>
+
+            <p class="referencia-chave">
+                Salmos 4:8 — ARC
+            </p>
+
+        </section>
+
+    </header>
+
+
+    <!-- =========================================
+         CARROSSEL DE IMAGENS
+    ========================================== -->
+
+    <section class="secao-carrossel" aria-label="Paisagens de descanso">
+
+        <div class="carrossel" id="carrossel">
+
+            <div class="slide ativo">
+                <img
+                    src="imagens/lago-montanhas.jpg"
+                    alt="Lago tranquilo cercado por montanhas ao entardecer">
+                <div class="legenda-slide">
+                    <p>A tranquilidade das águas</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img
+                    src="imagens/chuva-janela.jpg"
+                    alt="Chuva caindo sobre uma janela durante a noite">
+                <div class="legenda-slide">
+                    <p>O som da chuva durante a noite</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img
+                    src="imagens/mar-lua.jpg"
+                    alt="Mar tranquilo iluminado pela luz da lua">
+                <div class="legenda-slide">
+                    <p>O descanso junto ao mar</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img
+                    src="imagens/rio-floresta.jpg"
+                    alt="Rio passando tranquilamente por uma floresta">
+                <div class="legenda-slide">
+                    <p>A paz da criação de Deus</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img
+                    src="imagens/ceu-estrelado.jpg"
+                    alt="Céu estrelado sobre um lago tranquilo">
+                <div class="legenda-slide">
+                    <p>Sob um céu estrelado</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="indicadores-carrossel" id="indicadores-carrossel"
+             aria-label="Indicadores das imagens">
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PLAYER MUSICAL GLOBAL
+    ========================================== -->
+
+    <section class="player-ambiente" id="player-ambiente">
+
+        <div class="titulo-secao">
+            <span>SONS PARA DESCANSAR</span>
+            <h2>Ambiente de tranquilidade</h2>
+            <p>
+                Escolha um som ambiente para acompanhar
+                os momentos de leitura e descanso.
+            </p>
+        </div>
+
+        <!-- PLAYER ÚNICO DE MÚSICA AMBIENTE -->
+
+        <div class="controle-ambiente">
+
+            <div class="ambiente-atual">
+
+                <span class="icone-ambiente" id="icone-ambiente">
+                    🌧️
+                </span>
+
+                <div>
+                    <h3 id="nome-ambiente">Chuva suave</h3>
+                    <p id="descricao-ambiente">
+                        Sons suaves da chuva
+                    </p>
+                </div>
+
+            </div>
+
+            <audio id="audio-ambiente" preload="none">
+                <source src="audios/ambientes/Gentle Rain at Night, Rain Sounds for Sleep.mp3" type="audio/mpeg">
+                Seu navegador não suporta áudio.
+            </audio>
+
+            <div class="controles-ambiente">
+
+                <button type="button" id="ambiente-anterior"
+                        aria-label="Som anterior">
+                    ⏮
+                </button>
+
+                <button type="button" id="play-ambiente"
+                        aria-label="Reproduzir ou pausar som ambiente">
+                    ▶
+                </button>
+
+                <button type="button" id="ambiente-proximo"
+                        aria-label="Próximo som">
+                    ⏭
+                </button>
+
+            </div>
+
+            <div class="volume-ambiente">
+
+                <label for="volume-ambiente">
+                    🔊 Volume do ambiente
+                </label>
+
+                <input
+                    type="range"
+                    id="volume-ambiente"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.35">
+
+            </div>
+
+        </div>
+
+
+        <!-- LISTA DE SONS DISPONÍVEIS -->
+
+        <div class="lista-ambientes">
+
+            <button
+                type="button"
+                class="opcao-ambiente selecionado"
+                data-src="audios/ambientes/Gentle Rain at Night, Rain Sounds for Sleep.mp3"
+                data-nome="Chuva suave"
+                data-descricao="Sons suaves da chuva"
+                data-icone="🌧️">
+
+                🌧️ Chuva suave
+
+            </button>
+
+            <button
+                type="button"
+                class="opcao-ambiente"
+                data-src="audios/ambientes/ondadomar.mp3"
+                data-nome="Ondas do mar"
+                data-descricao="O movimento tranquilo das ondas"
+                data-icone="🌊">
+
+                🌊 Ondas do mar
+
+            </button>
+
+            <button
+                type="button"
+                class="opcao-ambiente"
+                data-src="audios/ambientes/Forest River Nature Sounds.mp3"
+                data-nome="Água corrente"
+                data-descricao="Som de um riacho na natureza"
+                data-icone="💧">
+
+                💧 Água corrente
+
+            </button>
+
+            <button
+                type="button"
+                class="opcao-ambiente"
+                data-src="audios/ambientes/Bring Nature.mp3"
+                data-nome="Natureza"
+                data-descricao="Sons tranquilos da natureza"
+                data-icone="🌿">
+
+                🌿 Natureza
+
+            </button>
+
+            <button
+                type="button"
+                class="opcao-ambiente"
+                data-src="audios/ambientes/instrumental.mp3"
+                data-nome="Instrumental tranquilo"
+                data-descricao="Música instrumental suave"
+                data-icone="🎹">
+
+                🎹 Instrumental
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         APRESENTAÇÃO DAS MENSAGENS
+    ========================================== -->
+
+    <main class="conteudo-principal">
+
+        <section class="introducao-mensagens">
+
+            <span class="etiqueta">MOMENTOS COM A PALAVRA</span>
+
+            <h2>Ouça a Palavra de Deus</h2>
+
+            <p>
+                Mensagens bíblicas para momentos de ansiedade,
+                tristeza, medo, angústia, cansaço e descanso.
+            </p>
+
+            <div class="estatisticas">
+                <span>6 categorias</span>
+                <span>30 mensagens</span>
+                <span>Reprodução automática</span>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTROLE GERAL DA SEQUÊNCIA
+        ====================================== -->
+
+        <section class="controle-sequencia">
+
+            <h3>Sequência de mensagens</h3>
+
+            <p id="status-sequencia" aria-live="polite">
+                Escolha uma mensagem ou inicie a sequência.
+            </p>
+
+            <div class="botoes-sequencia">
+
+                <button type="button" id="iniciar-todas">
+                    ▶ Iniciar todas
+                </button>
+
+                <button type="button" id="pausar-sequencia">
+                    ⏸ Pausar
+                </button>
+
+                <button type="button" id="mensagem-anterior">
+                    ⏮ Anterior
+                </button>
+
+                <button type="button" id="mensagem-proxima">
+                    Próxima ⏭
+                </button>
+
+                <button type="button" id="parar-sequencia">
+                    ⏹ Parar
+                </button>
+
+            </div>
+
+
+            <!-- PLAYER ÚNICO DA NARRAÇÃO -->
+
+            <div class="player-palavra">
+
+                <div class="informacao-palavra">
+
+                    <span>🎧 PALAVRA DE DEUS</span>
+
+                    <h4 id="titulo-audio-atual">
+                        Nenhuma mensagem selecionada
+                    </h4>
+
+                    <p id="referencia-audio-atual">
+                        Escolha uma mensagem abaixo.
+                    </p>
+
+                </div>
+
+                <audio id="audio-palavra" preload="none">
+                    Seu navegador não suporta áudio.
+                </audio>
+
+                <div class="volume-palavra">
+
+                    <label for="volume-palavra">
+                        🔊 Volume da narração
+                    </label>
+
+                    <input
+                        type="range"
+                        id="volume-palavra"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="1">
+
+                </div>
+
+            </div>
+
+
+            <!-- TEMPORIZADOR -->
+
+            <div class="temporizador">
+
+                <h4>🌙 Temporizador do descanso</h4>
+
+                <p>
+                    Defina por quanto tempo deseja ouvir.
+                </p>
+
+                <div class="opcoes-temporizador">
+
+                    <button type="button" data-minutos="15">
+                        15 minutos
+                    </button>
+
+                    <button type="button" data-minutos="30">
+                        30 minutos
+                    </button>
+
+                    <button type="button" data-minutos="60">
+                        60 minutos
+                    </button>
+
+                    <button type="button" data-minutos="90">
+                        90 minutos
+                    </button>
+
+                    <button type="button" data-minutos="0">
+                        Sem limite
+                    </button>
+
+                </div>
+
+                <p id="tempo-restante" aria-live="polite">
+                    Temporizador desligado.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 01
+        ====================================== -->
+
+        <section class="categoria" id="categoria-01"
+                 data-categoria="01">
+
+            <details class="accordion" open>
+
+                <summary>
+                    <span class="numero-categoria">01</span>
+                    <span class="titulo-categoria">
+                        Ansiedade e Preocupações
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-01-01"
+                        data-categoria="01"
+                        data-audio="audios/palavra/01-01-entregue-suas-preocupacoes.mp3"
+                        data-titulo="Entregue suas preocupações"
+                        data-referencia="Filipenses 4:6-7">
+
+                        <div class="informacao-mensagem">
+                            <span>01.01</span>
+                            <h3>Entregue suas preocupações</h3>
+                            <p>Aprenda a apresentar suas necessidades a Deus em oração.</p>
+                            <small>Filipenses 4:6-7</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-01-02"
+                        data-categoria="01"
+                        data-audio="audios/palavra/01-02-deus-cuida-de-voce.mp3"
+                        data-titulo="Deus cuida de você"
+                        data-referencia="1 Pedro 5:7">
+
+                        <div class="informacao-mensagem">
+                            <span>01.02</span>
+                            <h3>Deus cuida de você</h3>
+                            <p>Deposite sobre o Senhor toda a sua ansiedade.</p>
+                            <small>1 Pedro 5:7</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-01-03"
+                        data-categoria="01"
+                        data-audio="audios/palavra/01-03-nao-ande-ansioso.mp3"
+                        data-titulo="Não ande ansioso"
+                        data-referencia="Mateus 6:25-34">
+
+                        <div class="informacao-mensagem">
+                            <span>01.03</span>
+                            <h3>Não ande ansioso</h3>
+                            <p>Aprenda com os ensinamentos de Jesus sobre as preocupações.</p>
+                            <small>Mateus 6:25-34</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-01-04"
+                        data-categoria="01"
+                        data-audio="audios/palavra/01-04-o-senhor-e-seu-refugio.mp3"
+                        data-titulo="O Senhor é o seu refúgio"
+                        data-referencia="Salmos 46:1-3">
+
+                        <div class="informacao-mensagem">
+                            <span>01.04</span>
+                            <h3>O Senhor é o seu refúgio</h3>
+                            <p>Encontre segurança em Deus nos momentos difíceis.</p>
+                            <small>Salmos 46:1-3</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-01-05"
+                        data-categoria="01"
+                        data-audio="audios/palavra/01-05-confie-no-senhor.mp3"
+                        data-titulo="Confie no Senhor de todo o coração"
+                        data-referencia="Provérbios 3:5-6">
+
+                        <div class="informacao-mensagem">
+                            <span>01.05</span>
+                            <h3>Confie no Senhor de todo o coração</h3>
+                            <p>Aprenda a confiar na direção e na sabedoria de Deus.</p>
+                            <small>Provérbios 3:5-6</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 02
+        ====================================== -->
+
+        <section class="categoria" id="categoria-02"
+                 data-categoria="02">
+
+            <details class="accordion">
+
+                <summary>
+                    <span class="numero-categoria">02</span>
+                    <span class="titulo-categoria">
+                        Tristeza e Desânimo
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-02-01"
+                        data-categoria="02"
+                        data-audio="audios/palavra/02-01-deus-perto-dos-quebrantados.mp3"
+                        data-titulo="Deus está perto dos quebrantados"
+                        data-referencia="Salmos 34:18">
+
+                        <div class="informacao-mensagem">
+                            <span>02.01</span>
+                            <h3>Deus está perto dos quebrantados</h3>
+                            <p>O Senhor conhece a dor e está perto dos corações feridos.</p>
+                            <small>Salmos 34:18</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-02-02"
+                        data-categoria="02"
+                        data-audio="audios/palavra/02-02-alma-abatida.mp3"
+                        data-titulo="Quando a alma está abatida"
+                        data-referencia="Salmos 42:5">
+
+                        <div class="informacao-mensagem">
+                            <span>02.02</span>
+                            <h3>Quando a alma está abatida</h3>
+                            <p>Aprenda a falar à sua alma sobre a esperança em Deus.</p>
+                            <small>Salmos 42:5</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-02-03"
+                        data-categoria="02"
+                        data-audio="audios/palavra/02-03-deus-enxugara-as-lagrimas.mp3"
+                        data-titulo="O Senhor enxugará as lágrimas"
+                        data-referencia="Apocalipse 21:4">
+
+                        <div class="informacao-mensagem">
+                            <span>02.03</span>
+                            <h3>O Senhor enxugará as lágrimas</h3>
+                            <p>A promessa de Deus sobre o fim da dor e do sofrimento.</p>
+                            <small>Apocalipse 21:4</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-02-04"
+                        data-categoria="02"
+                        data-audio="audios/palavra/02-04-alegria-pela-manha.mp3"
+                        data-titulo="A alegria vem pela manhã"
+                        data-referencia="Salmos 30:5">
+
+                        <div class="informacao-mensagem">
+                            <span>02.04</span>
+                            <h3>A alegria vem pela manhã</h3>
+                            <p>Uma mensagem sobre esperança depois das noites difíceis.</p>
+                            <small>Salmos 30:5</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-02-05"
+                        data-categoria="02"
+                        data-audio="audios/palavra/02-05-deus-forca-da-sua-vida.mp3"
+                        data-titulo="Deus é a força da sua vida"
+                        data-referencia="Salmos 27:1">
+
+                        <div class="informacao-mensagem">
+                            <span>02.05</span>
+                            <h3>Deus é a força da sua vida</h3>
+                            <p>Encontre em Deus força para continuar.</p>
+                            <small>Salmos 27:1</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 03
+        ====================================== -->
+
+        <section class="categoria" id="categoria-03"
+                 data-categoria="03">
+
+            <details class="accordion">
+
+                <summary>
+                    <span class="numero-categoria">03</span>
+                    <span class="titulo-categoria">
+                        Medo e Angústia
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-03-01"
+                        data-categoria="03"
+                        data-audio="audios/palavra/03-01-nao-temas-eu-sou-contigo.mp3"
+                        data-titulo="Não temas, porque Eu sou contigo"
+                        data-referencia="Isaías 41:10">
+
+                        <div class="informacao-mensagem">
+                            <span>03.01</span>
+                            <h3>Não temas, porque Eu sou contigo</h3>
+                            <p>Uma promessa de presença e fortalecimento do Senhor.</p>
+                            <small>Isaías 41:10</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-03-02"
+                        data-categoria="03"
+                        data-audio="audios/palavra/03-02-o-senhor-e-minha-luz.mp3"
+                        data-titulo="O Senhor é a minha luz"
+                        data-referencia="Salmos 27:1-3">
+
+                        <div class="informacao-mensagem">
+                            <span>03.02</span>
+                            <h3>O Senhor é a minha luz</h3>
+                            <p>Deus é a nossa segurança diante do medo.</p>
+                            <small>Salmos 27:1-3</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-03-03"
+                        data-categoria="03"
+                        data-audio="audios/palavra/03-03-quando-passeres-pelas-aguas.mp3"
+                        data-titulo="Quando passares pelas águas"
+                        data-referencia="Isaías 43:1-2">
+
+                        <div class="informacao-mensagem">
+                            <span>03.03</span>
+                            <h3>Quando passares pelas águas</h3>
+                            <p>O Senhor permanece presente nas dificuldades.</p>
+                            <small>Isaías 43:1-2</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-03-04"
+                        data-categoria="03"
+                        data-audio="audios/palavra/03-04-o-amor-lanca-fora-o-medo.mp3"
+                        data-titulo="O amor lança fora o medo"
+                        data-referencia="1 João 4:18">
+
+                        <div class="informacao-mensagem">
+                            <span>03.04</span>
+                            <h3>O amor lança fora o medo</h3>
+                            <p>Conheça a segurança que encontramos no amor de Deus.</p>
+                            <small>1 João 4:18</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-03-05"
+                        data-categoria="03"
+                        data-audio="audios/palavra/03-05-deus-nosso-refugio.mp3"
+                        data-titulo="Deus é o nosso refúgio"
+                        data-referencia="Salmos 91:1-4">
+
+                        <div class="informacao-mensagem">
+                            <span>03.05</span>
+                            <h3>Deus é o nosso refúgio</h3>
+                            <p>Descanse na proteção e no cuidado do Altíssimo.</p>
+                            <small>Salmos 91:1-4</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 04
+        ====================================== -->
+
+        <section class="categoria" id="categoria-04"
+                 data-categoria="04">
+
+            <details class="accordion">
+
+                <summary>
+                    <span class="numero-categoria">04</span>
+                    <span class="titulo-categoria">
+                        Descanso e Sono
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-04-01"
+                        data-categoria="04"
+                        data-audio="audios/palavra/04-01-em-paz-me-deitarei.mp3"
+                        data-titulo="Em paz me deitarei e dormirei"
+                        data-referencia="Salmos 4:8">
+
+                        <div class="informacao-mensagem">
+                            <span>04.01</span>
+                            <h3>Em paz me deitarei e dormirei</h3>
+                            <p>Confie no Senhor e descanse na sua segurança.</p>
+                            <small>Salmos 4:8</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-04-02"
+                        data-categoria="04"
+                        data-audio="audios/palavra/04-02-vinde-a-mim-os-cansados.mp3"
+                        data-titulo="Vinde a mim os cansados"
+                        data-referencia="Mateus 11:28-30">
+
+                        <div class="informacao-mensagem">
+                            <span>04.02</span>
+                            <h3>Vinde a mim os cansados</h3>
+                            <p>O convite de Jesus para os cansados e sobrecarregados.</p>
+                            <small>Mateus 11:28-30</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-04-03"
+                        data-categoria="04"
+                        data-audio="audios/palavra/04-03-o-senhor-e-meu-pastor.mp3"
+                        data-titulo="O Senhor é o meu pastor"
+                        data-referencia="Salmos 23">
+
+                        <div class="informacao-mensagem">
+                            <span>04.03</span>
+                            <h3>O Senhor é o meu pastor</h3>
+                            <p>O cuidado, a direção e a presença do Bom Pastor.</p>
+                            <small>Salmos 23</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-04-04"
+                        data-categoria="04"
+                        data-audio="audios/palavra/04-04-deus-da-sono-aos-seus-amados.mp3"
+                        data-titulo="Deus dá sono aos seus amados"
+                        data-referencia="Salmos 127:2">
+
+                        <div class="informacao-mensagem">
+                            <span>04.04</span>
+                            <h3>Deus dá sono aos seus amados</h3>
+                            <p>Uma reflexão sobre descanso e confiança no Senhor.</p>
+                            <small>Salmos 127:2</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-04-05"
+                        data-categoria="04"
+                        data-audio="audios/palavra/04-05-cuidado-do-bom-pastor.mp3"
+                        data-titulo="O cuidado do Bom Pastor"
+                        data-referencia="João 10:27-29">
+
+                        <div class="informacao-mensagem">
+                            <span>04.05</span>
+                            <h3>O cuidado do Bom Pastor</h3>
+                            <p>As ovelhas conhecem a voz daquele que cuida delas.</p>
+                            <small>João 10:27-29</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 05
+        ====================================== -->
+
+        <section class="categoria" id="categoria-05"
+                 data-categoria="05">
+
+            <details class="accordion">
+
+                <summary>
+                    <span class="numero-categoria">05</span>
+                    <span class="titulo-categoria">
+                        Esperança e Renovação
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-05-01"
+                        data-categoria="05"
+                        data-audio="audios/palavra/05-01-as-misericordias-se-renovam.mp3"
+                        data-titulo="As misericórdias se renovam"
+                        data-referencia="Lamentações 3:21-26">
+
+                        <div class="informacao-mensagem">
+                            <span>05.01</span>
+                            <h3>As misericórdias se renovam</h3>
+                            <p>A fidelidade do Senhor permanece a cada manhã.</p>
+                            <small>Lamentações 3:21-26</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-05-02"
+                        data-categoria="05"
+                        data-audio="audios/palavra/05-02-todas-as-coisas-cooperam.mp3"
+                        data-titulo="Todas as coisas cooperam para o bem"
+                        data-referencia="Romanos 8:28">
+
+                        <div class="informacao-mensagem">
+                            <span>05.02</span>
+                            <h3>Todas as coisas cooperam para o bem</h3>
+                            <p>Uma reflexão sobre a soberania e os propósitos de Deus.</p>
+                            <small>Romanos 8:28</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-05-03"
+                        data-categoria="05"
+                        data-audio="audios/palavra/05-03-nada-separa-do-amor-de-deus.mp3"
+                        data-titulo="Nada poderá nos separar do amor de Deus"
+                        data-referencia="Romanos 8:35-39">
+
+                        <div class="informacao-mensagem">
+                            <span>05.03</span>
+                            <h3>Nada poderá nos separar do amor de Deus</h3>
+                            <p>O amor de Deus permanece em todas as circunstâncias.</p>
+                            <small>Romanos 8:35-39</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-05-04"
+                        data-categoria="05"
+                        data-audio="audios/palavra/05-04-os-que-esperam-no-senhor.mp3"
+                        data-titulo="Os que esperam no Senhor"
+                        data-referencia="Isaías 40:28-31">
+
+                        <div class="informacao-mensagem">
+                            <span>05.04</span>
+                            <h3>Os que esperam no Senhor</h3>
+                            <p>Deus renova as forças daqueles que nele esperam.</p>
+                            <small>Isaías 40:28-31</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-05-05"
+                        data-categoria="05"
+                        data-audio="audios/palavra/05-05-a-esperanca-nao-traz-confusao.mp3"
+                        data-titulo="A esperança não traz confusão"
+                        data-referencia="Romanos 5:1-5">
+
+                        <div class="informacao-mensagem">
+                            <span>05.05</span>
+                            <h3>A esperança não traz confusão</h3>
+                            <p>A esperança fundamentada no amor de Deus.</p>
+                            <small>Romanos 5:1-5</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir mensagem
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             CATEGORIA 06
+        ====================================== -->
+
+        <section class="categoria" id="categoria-06"
+                 data-categoria="06">
+
+            <details class="accordion">
+
+                <summary>
+                    <span class="numero-categoria">06</span>
+                    <span class="titulo-categoria">
+                        Orações para a Noite
+                    </span>
+                    <span class="quantidade">5 mensagens</span>
+                </summary>
+
+                <div class="lista-mensagens">
+
+                    <article class="mensagem"
+                        id="mensagem-06-01"
+                        data-categoria="06"
+                        data-audio="audios/palavra/06-01-oracao-de-confianca.mp3"
+                        data-titulo="Uma oração de confiança"
+                        data-referencia="Salmos 23">
+
+                        <div class="informacao-mensagem">
+                            <span>06.01</span>
+                            <h3>Uma oração de confiança</h3>
+                            <p>Uma oração inspirada no cuidado do Senhor como Pastor.</p>
+                            <small>Salmos 23</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir oração
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-06-02"
+                        data-categoria="06"
+                        data-audio="audios/palavra/06-02-oracao-de-entrega.mp3"
+                        data-titulo="Uma oração de entrega"
+                        data-referencia="Salmos 31:1-5">
+
+                        <div class="informacao-mensagem">
+                            <span>06.02</span>
+                            <h3>Uma oração de entrega</h3>
+                            <p>Entregue sua vida e seus caminhos nas mãos do Senhor.</p>
+                            <small>Salmos 31:1-5</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir oração
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-06-03"
+                        data-categoria="06"
+                        data-audio="audios/palavra/06-03-oracao-por-paz.mp3"
+                        data-titulo="Uma oração por paz"
+                        data-referencia="João 14:25-27">
+
+                        <div class="informacao-mensagem">
+                            <span>06.03</span>
+                            <h3>Uma oração por paz</h3>
+                            <p>Uma oração fundamentada nas palavras de Jesus.</p>
+                            <small>João 14:25-27</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir oração
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-06-04"
+                        data-categoria="06"
+                        data-audio="audios/palavra/06-04-oracao-por-protecao.mp3"
+                        data-titulo="Uma oração por proteção"
+                        data-referencia="Salmos 121">
+
+                        <div class="informacao-mensagem">
+                            <span>06.04</span>
+                            <h3>Uma oração por proteção</h3>
+                            <p>Confie naquele que guarda a sua saída e a sua entrada.</p>
+                            <small>Salmos 121</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir oração
+                        </button>
+
+                    </article>
+
+
+                    <article class="mensagem"
+                        id="mensagem-06-05"
+                        data-categoria="06"
+                        data-audio="audios/palavra/06-05-oracao-de-gratidao.mp3"
+                        data-titulo="Uma oração de gratidão"
+                        data-referencia="Salmos 103:1-5">
+
+                        <div class="informacao-mensagem">
+                            <span>06.05</span>
+                            <h3>Uma oração de gratidão</h3>
+                            <p>Lembre-se dos benefícios e da bondade do Senhor.</p>
+                            <small>Salmos 103:1-5</small>
+                        </div>
+
+                        <button type="button" class="reproduzir-mensagem">
+                            ▶ Ouvir oração
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             AVISO E ACOLHIMENTO
+        ====================================== -->
+
+        <section class="mensagem-final">
+
+            <h2>Descanse no Senhor</h2>
+
+            <p>
+                Que a Palavra de Deus fortaleça seu coração
+                e seja uma fonte de esperança em cada momento.
+            </p>
+
+            <p class="referencia-final">
+                “Lançando sobre ele toda a vossa ansiedade,
+                porque ele tem cuidado de vós.”
+            </p>
+
+            <small>1 Pedro 5:7 — ARC</small>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================== -->
+
+    <footer class="rodape">
+
+        <p>DESCANSO NA PRESENÇA DE DEUS</p>
+
+        <span>Ministério Atalaia</span>
+
+        <small>
+            Um espaço de acolhimento, oração e meditação na Palavra de Deus.
+        </small>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT SERÁ CRIADO POSTERIORMENTE
+    ========================================== -->
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
