@@ -1,7 +1,7 @@
 /* =========================================================
    DESCANSO NA PRESENÇA DE DEUS
    MINISTÉRIO ATALAIA
-   Arquivo: js/app.js
+   Arquivo: js/script.js
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
